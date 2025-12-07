@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainee Flashcard System - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --bg-card: #1a1a1a;
+            --text-primary: #e8e8e8;
+            --text-secondary: #a0a0a0;
+            --accent: #00ff88;
+            --accent-dim: #00cc6a;
+            --border: #2a2a2a;
+            --shadow: rgba(0, 255, 136, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .main-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .action-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .action-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 30px var(--shadow);
+            transform: translateY(-5px);
+        }
+
+        .action-card-icon {
+            font-size: 3rem;
+        }
+
+        .action-card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .action-card-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .action-card-badge {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            width: fit-content;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .doc-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .doc-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .doc-card-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .doc-card-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .doc-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .doc-link:hover {
+            text-decoration: underline;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .feature-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .main-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎴 Trainee Flashcard System</h1>
+            <p>Sistem lengkap untuk belajar dan mengelola data trainee</p>
+        </div>
+
+        <div class="main-actions">
+            <a href="trainee_flashcard.html" class="action-card">
+                <div class="action-card-icon">🎴</div>
+                <div class="action-card-badge">RECOMMENDED</div>
+                <div class="action-card-title">Trainee Flashcard</div>
+                <div class="action-card-desc">
+                    Aplikasi utama dengan 2 mode: Flashcard untuk belajar dan Manage Images untuk upload/edit gambar trainee.
+                </div>
+            </a>
+
+            <a href="trainee_image_manager.html" class="action-card">
+                <div class="action-card-icon">📸</div>
+                <div class="action-card-badge">STANDALONE</div>
+                <div class="action-card-title">Image Manager</div>
+                <div class="action-card-desc">
+                    Versi standalone khusus untuk mengelola gambar trainee. Cocok jika hanya ingin upload/edit gambar.
+                </div>
+            </a>
+
+            <a href="demo_swap.html" class="action-card">
+                <div class="action-card-icon">🔄</div>
+                <div class="action-card-badge">DEMO</div>
+                <div class="action-card-title">Demo Swap Images</div>
+                <div class="action-card-desc">
+                    Demo interaktif cara kerja drag & drop untuk menukar gambar. Coba di sini dulu untuk memahami fiturnya!
+                </div>
+            </a>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">✨ Fitur Utama</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🎴</div>
+                    <div class="feature-title">Flashcard Mode</div>
+                    <div class="feature-desc">
+                        Belajar menghafal trainee dengan 3 mode: Foto, Nomor, dan Nama. Dengan filter dan shuffle.
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">📤</div>
+                    <div class="feature-title">Upload Gambar</div>
+                    <div class="feature-desc">
+                        Drag & drop atau browse untuk upload gambar trainee. Support JPG, PNG, GIF hingga 5MB.
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🔄</div>
+                    <div class="feature-title">Swap Images</div>
+                    <div class="feature-desc">
+                        Tukar gambar antar trainee dengan drag & drop. Tidak perlu delete dan upload ulang!
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🗑️</div>
+                    <div class="feature-title">Delete Images</div>
+                    <div class="feature-desc">
+                        Hapus gambar individual dengan mudah. Konfirmasi dulu sebelum delete.
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-title">Search & Filter</div>
+                    <div class="feature-desc">
+                        Cari trainee by nama/nomor. Filter by jurusan, angkatan, dan status.
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">💾</div>
+                    <div class="feature-title">Export/Import</div>
+                    <div class="feature-desc">
+                        Backup data ke JSON dan restore kapan saja. Data tersimpan aman di browser.
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">⌨️</div>
+                    <div class="feature-title">Keyboard Shortcuts</div>
+                    <div class="feature-desc">
+                        SPACE untuk flip, ← → untuk navigasi. Lebih cepat dan efisien!
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Statistics</div>
+                    <div class="feature-desc">
+                        Lihat berapa trainee yang sudah dan belum ada gambar. Real-time update.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📖 Dokumentasi</h2>
+            <div class="docs-grid">
+                <div class="doc-card">
+                    <div class="doc-card-title">⚡ Quick Guide</div>
+                    <div class="doc-card-desc">
+                        Quick reference untuk memulai dengan cepat. Baca ini dulu!
+                    </div>
+                    <a href="QUICK_GUIDE.md" class="doc-link">Buka Quick Guide →</a>
+                </div>
+
+                <div class="doc-card">
+                    <div class="doc-card-title">📖 Panduan Lengkap</div>
+                    <div class="doc-card-desc">
+                        Panduan detail manage gambar trainee dengan troubleshooting.
+                    </div>
+                    <a href="PANDUAN_MANAGE_GAMBAR.md" class="doc-link">Buka Panduan →</a>
+                </div>
+
+                <div class="doc-card">
+                    <div class="doc-card-title">📄 README</div>
+                    <div class="doc-card-desc">
+                        Overview lengkap sistem, fitur, dan architecture.
+                    </div>
+                    <a href="README.md" class="doc-link">Buka README →</a>
+                </div>
+
+                <div class="doc-card">
+                    <div class="doc-card-title">🔧 Technical Docs</div>
+                    <div class="doc-card-desc">
+                        Technical documentation untuk developer dan integration.
+                    </div>
+                    <a href="README_IMAGE_UPLOAD.md" class="doc-link">Buka Tech Docs →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🚀 Quick Start</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">1️⃣</div>
+                    <div class="feature-title">Buka Aplikasi</div>
+                    <div class="feature-desc">
+                        Klik "Trainee Flashcard" di atas atau buka trainee_flashcard.html
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">2️⃣</div>
+                    <div class="feature-title">Manage Images</div>
+                    <div class="feature-desc">
+                        Klik tombol "Manage Images" untuk upload gambar trainee
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">3️⃣</div>
+                    <div class="feature-title">Upload Gambar</div>
+                    <div class="feature-desc">
+                        Klik "Upload" pada card trainee, lalu drag & drop gambar
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">4️⃣</div>
+                    <div class="feature-title">Export Data</div>
+                    <div class="feature-desc">
+                        Klik "Export Data" untuk backup semua data dan gambar
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">5️⃣</div>
+                    <div class="feature-title">Flashcard Mode</div>
+                    <div class="feature-desc">
+                        Kembali ke Flashcard Mode untuk mulai belajar menghafal!
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">6️⃣</div>
+                    <div class="feature-title">Selesai!</div>
+                    <div class="feature-desc">
+                        Gunakan SPACE untuk flip kartu dan arrow keys untuk navigasi
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🎓 Trainee Flashcard System v2.0</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                Built with React 18 • No installation required • 100% client-side
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainee Image Manager</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --bg-card: #1a1a1a;
+            --text-primary: #e8e8e8;
+            --text-secondary: #a0a0a0;
+            --accent: #00ff88;
+            --accent-dim: #00cc6a;
+            --border: #2a2a2a;
+            --shadow: rgba(0, 255, 136, 0.1);
+            --error: #ff4444;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .trainee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .trainee-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .trainee-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--shadow);
+        }
+
+        .trainee-info {
+            margin-bottom: 1rem;
+        }
+
+        .trainee-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .trainee-details {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .image-preview {
+            width: 100%;
+            aspect-ratio: 1;
+            background: var(--bg-card);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-placeholder {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .dropzone {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-card);
+        }
+
+        .dropzone:hover,
+        .dropzone.drag-over {
+            border-color: var(--accent);
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        .dropzone-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dropzone-hint {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        .btn {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dim);
+            border-color: var(--accent-dim);
+            color: var(--bg-primary);
+        }
+
+        .btn-danger {
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        .btn-danger:hover {
+            background: var(--error);
+            color: white;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .status-active {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent);
+        }
+
+        .status-inactive {
+            background: rgba(255, 68, 68, 0.2);
+            color: var(--error);
+        }
+
+        .export-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .export-title {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Component untuk Drag & Drop Upload
+        function ImageDropzone({ onImageUpload, currentImage }) {
+            const [isDragging, setIsDragging] = useState(false);
+
+            const handleDragOver = (e) => {
+                e.preventDefault();
+                setIsDragging(true);
+            };
+
+            const handleDragLeave = (e) => {
+                e.preventDefault();
+                setIsDragging(false);
+            };
+
+            const handleDrop = (e) => {
+                e.preventDefault();
+                setIsDragging(false);
+
+                const files = e.dataTransfer.files;
+                if (files && files[0]) {
+                    handleFile(files[0]);
+                }
+            };
+
+            const handleFileSelect = (e) => {
+                const files = e.target.files;
+                if (files && files[0]) {
+                    handleFile(files[0]);
+                }
+            };
+
+            const handleFile = (file) => {
+                // Validasi file
+                if (!file.type.startsWith('image/')) {
+                    alert('File harus berupa gambar!');
+                    return;
+                }
+
+                // Validasi ukuran (max 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Ukuran gambar maksimal 5MB!');
+                    return;
+                }
+
+                // Baca file sebagai base64
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    onImageUpload(e.target.result);
+                };
+                reader.readAsDataURL(file);
+            };
+
+            return (
+                <div>
+                    <div className="image-preview">
+                        {currentImage ? (
+                            <img src={currentImage} alt="Preview" />
+                        ) : (
+                            <div className="image-placeholder">
+                                <div>📷</div>
+                                <div>Belum ada gambar</div>
+                            </div>
+                        )}
+                    </div>
+
+                    <div
+                        className={`dropzone ${isDragging ? 'drag-over' : ''}`}
+                        onDragOver={handleDragOver}
+                        onDragLeave={handleDragLeave}
+                        onDrop={handleDrop}
+                        onClick={() => document.getElementById('fileInput').click()}
+                    >
+                        <div className="dropzone-text">
+                            🖼️ Drag & Drop gambar di sini
+                        </div>
+                        <div className="dropzone-hint">
+                            atau klik untuk memilih file
+                        </div>
+                        <div className="dropzone-hint">
+                            (Max 5MB - JPG, PNG, GIF)
+                        </div>
+                    </div>
+
+                    <input
+                        id="fileInput"
+                        type="file"
+                        accept="image/*"
+                        onChange={handleFileSelect}
+                    />
+                </div>
+            );
+        }
+
+        // Modal untuk upload gambar
+        function ImageUploadModal({ trainee, onClose, onSave }) {
+            const [imageData, setImageData] = useState(trainee.imageData || '');
+
+            const handleSave = () => {
+                onSave(trainee.id, imageData);
+                onClose();
+            };
+
+            const handleRemove = () => {
+                setImageData('');
+            };
+
+            return (
+                <div className="modal" onClick={onClose}>
+                    <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                        <div className="modal-header">
+                            <div className="modal-title">Upload Gambar</div>
+                            <div className="modal-subtitle">
+                                {trainee.name} - {trainee.noTrainee}
+                            </div>
+                        </div>
+
+                        <ImageDropzone
+                            currentImage={imageData}
+                            onImageUpload={setImageData}
+                        />
+
+                        <div className="btn-group" style={{ marginTop: '1.5rem' }}>
+                            <button
+                                className="btn btn-primary"
+                                onClick={handleSave}
+                                disabled={!imageData}
+                            >
+                                💾 Simpan
+                            </button>
+                            {imageData && (
+                                <button
+                                    className="btn btn-danger"
+                                    onClick={handleRemove}
+                                >
+                                    🗑️ Hapus
+                                </button>
+                            )}
+                            <button className="btn" onClick={onClose}>
+                                ❌ Batal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Card Trainee
+        function TraineeCard({ trainee, onUploadClick }) {
+            return (
+                <div className="trainee-card">
+                    <div className="image-preview">
+                        {trainee.imageData ? (
+                            <img src={trainee.imageData} alt={trainee.name} />
+                        ) : (
+                            <div className="image-placeholder">
+                                <div style={{ fontSize: '3rem' }}>👤</div>
+                                <div>Belum ada foto</div>
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="trainee-info">
+                        <div className="trainee-name">{trainee.name}</div>
+                        <div className="trainee-details">📋 {trainee.noTrainee}</div>
+                        <div className="trainee-details">🎓 {trainee.major}</div>
+                        <div className="trainee-details">📚 {trainee.binusian}</div>
+                        <span className={`status-badge ${trainee.status === 'Active' ? 'status-active' : 'status-inactive'}`}>
+                            {trainee.status}
+                        </span>
+                    </div>
+
+                    <button
+                        className="btn btn-primary"
+                        onClick={() => onUploadClick(trainee)}
+                    >
+                        📸 {trainee.imageData ? 'Ubah' : 'Upload'} Foto
+                    </button>
+                </div>
+            );
+        }
+
+        // Main App
+        function App() {
+            const [trainees, setTrainees] = useState([]);
+            const [selectedTrainee, setSelectedTrainee] = useState(null);
+            const [searchQuery, setSearchQuery] = useState('');
+
+            // Load data dari localStorage
+            useEffect(() => {
+                const savedData = localStorage.getItem('traineeImagesData');
+                if (savedData) {
+                    setTrainees(JSON.parse(savedData));
+                } else {
+                    // Data awal - Anda bisa load dari trainee_flashcard.html
+                    const initialData = [
+                        {
+                            id: 1,
+                            noTrainee: "T003",
+                            name: "Darrell Nicholas Tandean",
+                            major: "Computer Science",
+                            binusian: "B28",
+                            status: "Inactive",
+                            imageData: ""
+                        },
+                        // Tambahkan data trainee lainnya di sini
+                    ];
+                    setTrainees(initialData);
+                }
+            }, []);
+
+            // Simpan ke localStorage setiap ada perubahan
+            const saveToLocalStorage = (data) => {
+                localStorage.setItem('traineeImagesData', JSON.stringify(data));
+            };
+
+            const handleSaveImage = (traineeId, imageData) => {
+                const updatedTrainees = trainees.map(t =>
+                    t.id === traineeId ? { ...t, imageData } : t
+                );
+                setTrainees(updatedTrainees);
+                saveToLocalStorage(updatedTrainees);
+            };
+
+            const handleExportData = () => {
+                const dataStr = JSON.stringify(trainees, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'trainee_images_data.json';
+                link.click();
+            };
+
+            const handleImportData = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        try {
+                            const data = JSON.parse(event.target.result);
+                            setTrainees(data);
+                            saveToLocalStorage(data);
+                            alert('Data berhasil diimport!');
+                        } catch (error) {
+                            alert('Error importing data: ' + error.message);
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+
+            const filteredTrainees = trainees.filter(t =>
+                t.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                t.noTrainee.toLowerCase().includes(searchQuery.toLowerCase())
+            );
+
+            return (
+                <div className="container">
+                    <div className="header">
+                        <h1>Trainee Image Manager</h1>
+                        <p>Upload dan kelola foto trainee</p>
+                    </div>
+
+                    <div className="export-section">
+                        <div className="export-title">⚙️ Pengaturan Data</div>
+                        <div className="export-buttons">
+                            <button className="btn btn-primary" onClick={handleExportData}>
+                                💾 Export Data (JSON)
+                            </button>
+                            <label className="btn" style={{ cursor: 'pointer' }}>
+                                📥 Import Data (JSON)
+                                <input
+                                    type="file"
+                                    accept=".json"
+                                    onChange={handleImportData}
+                                />
+                            </label>
+                        </div>
+                        <div style={{ marginTop: '1rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                            💡 Gambar disimpan sebagai Base64 di localStorage browser Anda
+                        </div>
+                    </div>
+
+                    <div style={{ marginBottom: '2rem' }}>
+                        <input
+                            type="text"
+                            placeholder="🔍 Cari trainee (nama atau nomor)..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            style={{
+                                width: '100%',
+                                padding: '0.8rem',
+                                background: 'var(--bg-secondary)',
+                                border: '1px solid var(--border)',
+                                borderRadius: '8px',
+                                color: 'var(--text-primary)',
+                                fontFamily: 'inherit',
+                                fontSize: '0.9rem'
+                            }}
+                        />
+                    </div>
+
+                    <div className="trainee-grid">
+                        {filteredTrainees.map(trainee => (
+                            <TraineeCard
+                                key={trainee.id}
+                                trainee={trainee}
+                                onUploadClick={setSelectedTrainee}
+                            />
+                        ))}
+                    </div>
+
+                    {filteredTrainees.length === 0 && (
+                        <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-secondary)' }}>
+                            Tidak ada trainee yang ditemukan
+                        </div>
+                    )}
+
+                    {selectedTrainee && (
+                        <ImageUploadModal
+                            trainee={selectedTrainee}
+                            onClose={() => setSelectedTrainee(null)}
+                            onSave={handleSaveImage}
+                        />
+                    )}
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
